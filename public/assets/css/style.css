@@ -1961,3 +1961,6 @@ body { background: #f5f4ef; }
   .page-edit .tag-form input, .page-edit .tag-form select { font-size: 16px; }
 }
 @media (max-width: 420px) { .edit-header { flex-direction: column; } .edit-save-top { width: 100%; } }
+
+.page-edit .form-recette textarea.edit-comments { min-height: 220px; resize: vertical; line-height: 1.6; }
+.edit-comments-help { color: var(--ink-500); font-size: 12px; font-weight: 400; line-height: 1.5; }

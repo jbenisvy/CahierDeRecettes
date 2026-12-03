@@ -259,7 +259,8 @@ if (is_string($aiPreviewInline) && $aiPreviewInline !== '' && (($_GET['ai_image'
 
 <label>
     Commentaires
-    <textarea name="commentaires"><?= htmlspecialchars($r["commentaires"] ?? "") ?></textarea>
+    <textarea name="commentaires" class="edit-comments" rows="10" lang="fr" spellcheck="true" autocorrect="on" autocapitalize="sentences" aria-describedby="comments-help"><?= htmlspecialchars($r["commentaires"] ?? "") ?></textarea>
+    <span id="comments-help" class="edit-comments-help">La correction orthographique dépend des réglages de votre appareil. Sur les appareils compatibles, agrandissez cette zone en faisant glisser son coin inférieur.</span>
 </label>
 
 </div>
