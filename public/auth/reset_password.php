@@ -113,6 +113,7 @@ if ($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
         <button class="btn btn-primary" type="submit">Valider</button>
       </form>
     <?php endif; ?>
+    <p><a href="<?= BASE_URL ?>/?action=login">← Retour à la connexion</a></p>
   </div>
   <?php require __DIR__ . '/../ui/brand_signature.php'; ?>
 </body>

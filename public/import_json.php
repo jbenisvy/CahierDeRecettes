@@ -41,7 +41,7 @@ function import_json_debug_die(string $message): never
     echo 'pre{white-space:pre-wrap;word-break:break-word;background:#f6f6f6;border-radius:6px;padding:12px}';
     echo '</style></head><body><div class="box"><h1>Erreur import recette</h1><pre>';
     echo htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    echo '</pre></div></body></html>';
+    echo '</pre><p><a href="' . htmlspecialchars(PUBLIC_URL . '/import_json_form.php', ENT_QUOTES, 'UTF-8') . '">← Retour à l’import</a></p></div></body></html>';
     exit;
 }
 

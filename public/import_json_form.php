@@ -152,7 +152,7 @@ require __DIR__ . '/ui/layout_start.php';
 
           <hr class="my-4">
 
-          <a href="<?= PUBLIC_URL ?>/index.php" class="btn btn-outline-secondary">
+          <a href="<?= htmlspecialchars($lastListUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-secondary">
             ← Retour aux recettes
           </a>
 

@@ -92,6 +92,10 @@ require __DIR__ . '/ui/layout_start.php';
 
 <div class="page">
 
+<nav class="recipe-return" aria-label="Retour aux résultats">
+    <a class="recipe-return__link" href="<?= htmlspecialchars($lastListUrl, ENT_QUOTES, 'UTF-8') ?>">← Retour aux résultats</a>
+</nav>
+
 <div class="fiche-recette recipe-sheet">
 
 
@@ -246,6 +250,9 @@ $auteur = trim((string)($r['auteur'] ?? ''));
 
 
 </div> <!-- fiche-recette -->
+<nav class="recipe-return recipe-return--bottom" aria-label="Retour aux résultats">
+    <a class="recipe-return__link" href="<?= htmlspecialchars($lastListUrl, ENT_QUOTES, 'UTF-8') ?>">← Retour aux résultats</a>
+</nav>
 </div>
 
 <div

@@ -46,3 +46,12 @@ $favorisStyleVersion = $favorisStylePath && is_file($favorisStylePath) ? (string
 </head>
 <body class="<?= htmlspecialchars($bodyClass) ?>">
 <?php require __DIR__ . '/header.php'; ?>
+
+<?php if (in_array($page, ['edit', 'liste_courses', 'import', 'admin-users', 'admin-settings', 'tutorial'], true)): ?>
+<nav class="app-return-nav" aria-label="Navigation de retour">
+  <?php if ($page === 'edit' && $recetteId): ?>
+    <a class="recipe-return__link" href="<?= PUBLIC_URL ?>/recette.php?id=<?= (int) $recetteId ?>">← Retour à la recette</a>
+  <?php endif; ?>
+  <a class="recipe-return__link" href="<?= htmlspecialchars($lastListUrl, ENT_QUOTES, 'UTF-8') ?>">← Retour aux recettes</a>
+</nav>
+<?php endif; ?>

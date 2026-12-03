@@ -80,7 +80,7 @@ if (window.__selectionJSLoaded) {
       return;
     }
 
-    window.open("/pdf/pdf_selection.php?disposition=inline", "_blank");
+    window.location.href = (window.APP_BASE_URL || "").replace(/\/$/, "") + "/print/print_selection.php";
   }
 
   async function printSelectionPdf() {
@@ -90,7 +90,7 @@ if (window.__selectionJSLoaded) {
       return;
     }
 
-    window.open("/print/print_selection.php", "_blank");
+    window.location.href = (window.APP_BASE_URL || "").replace(/\/$/, "") + "/print/print_selection.php";
   }
 
   function submitDeleteSelection() {

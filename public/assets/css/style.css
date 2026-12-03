@@ -1911,3 +1911,17 @@ body { background: #f5f4ef; }
 @media (max-width: 768px) {
   .app-topbar__right { max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* Retour aux résultats toujours accessible sur la fiche. */
+.recipe-return { margin: 0 0 14px; }
+.recipe-return__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px;
+  border: 1px solid #d5e4d9; border-radius: 12px; background: #fff;
+  color: #174b37; font-weight: 700; text-decoration: none;
+}
+.recipe-return__link:hover { background: #e5f0e9; }
+
+.recipe-return--bottom { margin: 14px 0 0; }
+
+.app-return-nav { max-width: 1320px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 767px) { .app-return-nav { padding: 0 14px; } }

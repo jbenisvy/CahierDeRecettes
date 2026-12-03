@@ -94,7 +94,7 @@ if (!is_string($lastListUrl) || trim($lastListUrl) === '') {
       <a class="btn btn-ghost" href="<?= PUBLIC_URL ?>/edit_recette.php?id=<?= (int)$recetteId ?>">Éditer</a>
     <?php endif; ?>
     <?php if ($recetteId): ?>
-      <a class="btn btn-ghost" href="<?= PUBLIC_URL ?>/pdf/recette_pdf.php?id=<?= (int)$recetteId ?>">PDF</a>
+      <a class="btn btn-ghost" href="<?= PUBLIC_URL ?>/print/print_recette.php?id=<?= (int)$recetteId ?>">PDF</a>
     <?php endif; ?>
     <button
       type="button"

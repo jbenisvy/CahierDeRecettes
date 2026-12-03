@@ -33,5 +33,6 @@ try {
     exit;
 } catch (Throwable $e) {
     echo "<p style='color:red'>" . htmlspecialchars($e->getMessage()) . "</p>";
+        echo '<p><a href="' . htmlspecialchars(PUBLIC_URL . '/import_json_form.php', ENT_QUOTES, 'UTF-8') . '">← Retour à l’import</a></p>';
     exit;
 }

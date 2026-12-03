@@ -82,6 +82,16 @@ $homeUrl = PUBLIC_URL . '/index.php';
       background: #fff;
     }
 
+    .print-mobile-preview {
+      display: none;
+      padding: 28px 20px;
+      text-align: center;
+      color: #2d251d;
+    }
+
+    .print-shell.is-ios .print-mobile-preview { display: block; }
+    .print-shell.is-ios iframe { display: none; }
+
     @media (max-width: 680px) {
       .print-bar {
         align-items: stretch;
@@ -103,17 +113,21 @@ $homeUrl = PUBLIC_URL . '/index.php';
 <body>
   <div class="print-shell">
     <div class="print-bar">
-      <div class="print-bar-title">Aperçu de la recette<br><small>Sur mobile, ouvrez le PDF puis utilisez le menu d’impression de votre appareil.</small></div>
+      <div class="print-bar-title">Aperçu de la recette<br><small id="print-help">Sur iPhone ou iPad, choisissez « Imprimer » dans la feuille de partage.</small></div>
       <div class="print-actions">
         <button type="button" id="print-pdf">Imprimer</button>
-        <a href="<?= htmlspecialchars($recipeUrl, ENT_QUOTES, 'UTF-8') ?>">Retour fiche</a>
-        <a href="<?= htmlspecialchars($homeUrl, ENT_QUOTES, 'UTF-8') ?>">Accueil</a>
+        <a href="<?= htmlspecialchars($recipeUrl, ENT_QUOTES, 'UTF-8') ?>">← Retour à la recette</a>
+        <a href="<?= htmlspecialchars($homeUrl, ENT_QUOTES, 'UTF-8') ?>">Accueil des recettes</a>
         <a href="<?= htmlspecialchars($pdfUrl, ENT_QUOTES, 'UTF-8') ?>">Ouvrir PDF</a>
       </div>
     </div>
+    <div class="print-mobile-preview">
+      <p>Votre recette est prête à être partagée ou imprimée.</p>
+      <p>Utilisez les boutons ci-dessus pour revenir à votre carnet.</p>
+    </div>
     <iframe
       id="pdf-frame"
-      src="<?= htmlspecialchars($pdfUrl, ENT_QUOTES, 'UTF-8') ?>"
+      data-src="<?= htmlspecialchars($pdfUrl, ENT_QUOTES, 'UTF-8') ?>"
       title="PDF de la fiche recette"
     ></iframe>
   </div>
@@ -123,13 +137,52 @@ $homeUrl = PUBLIC_URL . '/index.php';
     (function () {
       const frame = document.getElementById('pdf-frame');
       const printBtn = document.getElementById('print-pdf');
+      const help = document.getElementById('print-help');
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      let pdfFile = null;
+      const pdfUrl = frame.dataset.src;
+      if (!isAppleMobile) frame.src = pdfUrl;
+
+      if (isAppleMobile) {
+        document.querySelector('.print-shell').classList.add('is-ios');
+        printBtn.disabled = true;
+        help.textContent = 'Préparation du PDF…';
+        fetch(pdfUrl, { credentials: 'same-origin' })
+          .then((response) => {
+            if (!response.ok || !(response.headers.get('content-type') || '').toLowerCase().includes('application/pdf')) {
+              throw new Error('PDF indisponible');
+            }
+            return response.blob();
+          })
+          .then((blob) => {
+            pdfFile = new File([blob], 'recette.pdf', { type: 'application/pdf' });
+            printBtn.disabled = false;
+            help.textContent = 'Touchez Imprimer, puis choisissez « Imprimer » dans la feuille de partage.';
+          })
+          .catch(() => {
+            help.textContent = 'Le PDF ne peut pas être préparé. Utilisez « Ouvrir PDF » pour vérifier la recette.';
+          });
+      }
 
       function printPdf() {
-        // Les visionneuses PDF intégrées des navigateurs mobiles ne prennent
-        // généralement pas en charge l'impression depuis une iframe.
-        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-          window.location.href = frame.src;
+        if (isAppleMobile) {
+          const shareData = { files: [pdfFile], title: 'Recette' };
+          if (!pdfFile || !navigator.share || !navigator.canShare || !navigator.canShare(shareData)) {
+            help.textContent = 'Le partage du PDF n’est pas disponible sur cet appareil. Essayez « Ouvrir PDF ».';
+            return;
+          }
+          // L'appel est direct pour conserver le geste utilisateur exigé par iOS.
+          navigator.share(shareData).catch((error) => {
+            if (error.name !== 'AbortError') {
+              help.textContent = 'Le partage a échoué. Réessayez ou utilisez « Ouvrir PDF ».';
+            }
+          });
+          return;
+        }
+
+        if (/Android/i.test(navigator.userAgent)) {
+          window.location.href = pdfUrl;
           return;
         }
 
@@ -138,7 +191,7 @@ $homeUrl = PUBLIC_URL . '/index.php';
           frame.contentWindow.focus();
           frame.contentWindow.print();
         } catch (error) {
-          window.location.href = frame.src;
+          window.location.href = pdfUrl;
         }
       }
 

@@ -116,6 +116,7 @@ try {
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prévisualisation recette</title>
   <?php require __DIR__ . '/ui/pwa_head.php'; ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -126,6 +127,10 @@ try {
 
 <body class="bg-light page-import page-import-preview">
 <div class="container my-5 import-shell">
+  <nav class="recipe-return" aria-label="Navigation de retour">
+    <a class="recipe-return__link" href="<?= PUBLIC_URL ?>/import_json_form.php">← Retour à l’import</a>
+    <a class="recipe-return__link" href="<?= htmlspecialchars($_SESSION['last_list_url'] ?? (PUBLIC_URL . '/index.php'), ENT_QUOTES, 'UTF-8') ?>">Retour aux recettes</a>
+  </nav>
   <div class="row justify-content-center">
     <div class="col-lg-10">
 
