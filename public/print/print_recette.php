@@ -103,12 +103,12 @@ $homeUrl = PUBLIC_URL . '/index.php';
 <body>
   <div class="print-shell">
     <div class="print-bar">
-      <div class="print-bar-title">Fiche PDF prête à imprimer</div>
+      <div class="print-bar-title">Aperçu de la recette<br><small>Sur mobile, ouvrez le PDF puis utilisez le menu d’impression de votre appareil.</small></div>
       <div class="print-actions">
         <button type="button" id="print-pdf">Imprimer</button>
         <a href="<?= htmlspecialchars($recipeUrl, ENT_QUOTES, 'UTF-8') ?>">Retour fiche</a>
         <a href="<?= htmlspecialchars($homeUrl, ENT_QUOTES, 'UTF-8') ?>">Accueil</a>
-        <a href="<?= htmlspecialchars($pdfUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Ouvrir PDF</a>
+        <a href="<?= htmlspecialchars($pdfUrl, ENT_QUOTES, 'UTF-8') ?>">Ouvrir PDF</a>
       </div>
     </div>
     <iframe
@@ -125,11 +125,20 @@ $homeUrl = PUBLIC_URL . '/index.php';
       const printBtn = document.getElementById('print-pdf');
 
       function printPdf() {
+        // Les visionneuses PDF intégrées des navigateurs mobiles ne prennent
+        // généralement pas en charge l'impression depuis une iframe.
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          window.location.href = frame.src;
+          return;
+        }
+
         try {
+          if (!frame.contentWindow) throw new Error('PDF indisponible');
           frame.contentWindow.focus();
           frame.contentWindow.print();
         } catch (error) {
-          window.print();
+          window.location.href = frame.src;
         }
       }
 
