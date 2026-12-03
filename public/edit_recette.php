@@ -47,7 +47,12 @@ require __DIR__ . '/ui/layout_start.php';
 
 <div class="page edit-wrap recipe-sheet">
 
-<h1 class="edit-title">Éditer la recette</h1>
+<header class="edit-header">
+    <div><p class="edit-eyebrow">Votre carnet de recettes</p>
+    <h1 class="edit-title">Modifier la recette</h1>
+    <p class="edit-intro"><?= htmlspecialchars($r['titre']) ?></p></div>
+    <button class="btn btn-primary edit-save-top" type="submit" form="form-edit">Enregistrer</button>
+</header>
 
 <?php if (!empty($_GET["dup"])): ?>
     <div class="alert alert-error">
@@ -132,6 +137,8 @@ if (is_string($aiPreviewInline) && $aiPreviewInline !== '' && (($_GET['ai_image'
     </div>
 <?php endif; ?>
 <form id="form-edit" class="form-recette" method="post" action="update_recette.php">
+<div class="edit-section-heading"><h2>Informations générales</h2><p>Les détails qui décrivent votre recette.</p></div>
+<div class="edit-fields">
 
 <input type="hidden" name="id" value="<?= $id ?>">
 
@@ -255,15 +262,10 @@ if (is_string($aiPreviewInline) && $aiPreviewInline !== '' && (($_GET['ai_image'
     <textarea name="commentaires"><?= htmlspecialchars($r["commentaires"] ?? "") ?></textarea>
 </label>
 
-<button type="submit">💾 Enregistrer</button>
-
+</div>
+<div class="edit-form-actions"><button type="submit" class="btn btn-primary">Enregistrer les modifications</button></div>
 </form>
-<hr>
-
-
-
-<h2>👀 Contenu de la recette</h2>
-<hr>
+<div class="edit-section-heading edit-content-heading"><h2>Contenu de la recette</h2><p>Retrouvez les ingrédients, les étapes et les photos.</p></div>
 
 <div class="section-card">
 <h2>🏷 Tags</h2>
@@ -281,7 +283,6 @@ if (is_string($aiPreviewInline) && $aiPreviewInline !== '' && (($_GET['ai_image'
     <?php endif; ?>
 </div>
 
-</div>
 <form method="post" action="add_tag.php" class="tag-form">
     <input type="hidden" name="recette_id" value="<?= $r["id"] ?>">
     <label for="tag-select">Choisir un tag existant</label>
@@ -396,7 +397,7 @@ if (!empty($recette["photos"])) {
 </form>
 
 <h3>🤖 Générer une photo (optionnel)</h3>
-<p class="muted">Ce bouton ajoute une nouvelle image IA sans modifier votre système actuel d'upload.</p>
+<p class="muted">Créez une illustration pour cette recette.</p>
 <form method="post" action="generate_photo_ai.php" id="ai-image-form">
     <input type="hidden" name="recette_id" value="<?= $id ?>">
     <button type="submit" id="ai-image-btn">🤖 Générer une image avec l'IA</button>

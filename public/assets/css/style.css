@@ -1925,3 +1925,39 @@ body { background: #f5f4ef; }
 
 .app-return-nav { max-width: 1320px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 767px) { .app-return-nav { padding: 0 14px; } }
+
+/* Fiche d'édition */
+.page-edit .edit-wrap { max-width: 1050px; }
+.edit-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid #e8ebe4; }
+.edit-eyebrow { margin: 0 0 6px; color: #527866; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.edit-title { margin: 0; }
+.edit-intro { margin: 6px 0 0; color: var(--ink-500); }
+.edit-save-top { flex-shrink: 0; }
+.page-edit .recette-photo-principale { margin: 18px 0; }
+.page-edit .recette-photo-principale img, .page-edit .photo-principale img { display: block; width: min(100%, 300px); max-height: 220px; object-fit: cover; }
+.edit-section-heading { margin: 24px 0 16px; }
+.edit-section-heading h2 { margin: 0 0 5px; font-size: 21px; }
+.edit-section-heading p { margin: 0; color: var(--ink-500); font-size: 14px; }
+.edit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.page-edit .form-recette label { display: flex; flex-direction: column; align-items: stretch; gap: 7px; margin: 0; font-size: 14px; }
+.page-edit .form-recette label:has([name="titre"]), .page-edit .form-recette label:has([name="commentaires"]) { grid-column: 1 / -1; }
+.page-edit .field-readonly { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 10px 12px; border-radius: 10px; background: #f0f3ed; color: #526457; }
+.page-edit .form-recette .unit { font-size: 12px; color: var(--ink-500); font-weight: 400; }
+.edit-form-actions { margin-top: 20px; }
+.edit-content-heading { padding-top: 8px; border-top: 1px solid #e8ebe4; }
+.page-edit .section-card { padding: clamp(16px, 2.5vw, 22px); }
+.page-edit .section-card h2, .page-edit .section-card h3 { margin-top: 0; }
+.page-edit .section-card h3:not(:first-child) { margin-top: 24px; }
+.page-edit .tag-form { margin-top: 14px; }
+.page-edit .tag-form input, .page-edit .tag-form select { min-height: 44px; padding: 10px 12px; border: 1px solid #dedfd6; border-radius: 10px; background: white; font: inherit; }
+.page-edit .tag-form button, .page-edit .photo-upload-form button, .page-edit #ai-image-btn { min-height: 44px; padding: 10px 14px; border: 1px solid #cfe2d6; border-radius: 10px; background: #e6f3ec; color: #1f5c43; font: inherit; font-weight: 700; cursor: pointer; }
+.page-edit .photo-principale { margin-bottom: 14px; }
+.page-edit .photo-vignette img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 767px) {
+  .edit-header { align-items: flex-start; }
+  .edit-fields { grid-template-columns: 1fr; }
+  .page-edit .form-recette label:has([name="titre"]), .page-edit .form-recette label:has([name="commentaires"]) { grid-column: auto; }
+  .edit-form-actions .btn { width: 100%; }
+  .page-edit .tag-form input, .page-edit .tag-form select { font-size: 16px; }
+}
+@media (max-width: 420px) { .edit-header { flex-direction: column; } .edit-save-top { width: 100%; } }
