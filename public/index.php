@@ -330,16 +330,23 @@ require __DIR__ . '/ui/layout_start.php';
   </div>
 
   <form method="GET" class="search-form filters-grid">
+    <input type="hidden" name="view" value="<?= $view === 'gallery' ? 'gallery' : 'list' ?>">
 
     <input
         type="text"
         name="q"
+        aria-label="Rechercher une recette"
         class="filter-query"
         placeholder="Rechercher une recette…"
         value="<?= htmlspecialchars($recherche ?? '') ?>"
     >
 
-    <select name="categorie" class="filter-categories">
+    <button type="submit" class="btn btn-primary filter-submit">Rechercher</button>
+
+    <details class="filter-advanced" <?= ($categorie || $auteur || $source || $typeRecette || $typeCuisson || $dashboardFilter || $tagsSelectionnes || $favorisFilter || $selectionFilter) ? 'open' : '' ?>>
+      <summary>Filtres <span>Catégorie, favoris, tags…</span></summary>
+      <div class="filter-advanced-grid">
+    <select name="categorie" aria-label="Catégorie" class="filter-categories">
         <option value="">Toutes les catégories</option>
         <?php foreach ($categories as $cat): ?>
             <option value="<?= htmlspecialchars($cat) ?>"
@@ -445,7 +452,8 @@ if (!is_array($tagsSelectionnes)) {
         <?php endforeach; ?>
     </fieldset>
 
-    <button type="submit" class="btn btn-primary filter-submit">🔍 Rechercher</button>
+      </div>
+    </details>
 
 </form>
 <?php if ($dashboardFilter !== null): ?>
@@ -457,6 +465,13 @@ if (!is_array($tagsSelectionnes)) {
 </section>
 
 <section class="results-panel">
+  <div class="results-heading">
+    <p><strong><?= count($recettes) ?></strong> recette<?= count($recettes) > 1 ? 's' : '' ?></p>
+    <div class="results-views" aria-label="Mode d’affichage">
+      <a class="<?= $view !== 'gallery' ? 'active' : '' ?>" <?= $view !== 'gallery' ? 'aria-current="page"' : '' ?> href="<?= PUBLIC_URL ?>/index.php?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['view' => 'list']))) ?>">☰ <span>Liste</span></a>
+      <a class="<?= $view === 'gallery' ? 'active' : '' ?>" <?= $view === 'gallery' ? 'aria-current="page"' : '' ?> href="<?= PUBLIC_URL ?>/index.php?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['view' => 'gallery']))) ?>">▦ <span>Vignettes</span></a>
+    </div>
+  </div>
 <?php if ($view === 'gallery'): ?>
     <?php include __DIR__ . '/partials/recettes_gallery.php'; ?>
 <?php else: ?>

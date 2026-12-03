@@ -1,3 +1,7 @@
+<?php if (in_array($page, ['import', 'liste_courses'], true)): ?>
+  <script src="<?= PUBLIC_URL ?>/assets/js/main.js"></script>
+<?php endif; ?>
+
 <?php if ($page === 'liste'): ?>
   <script src="<?= PUBLIC_URL ?>/assets/js/liste.js?v=1"></script>
   <script src="<?= PUBLIC_URL ?>/assets/js/favoris.js?v=2"></script>

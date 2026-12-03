@@ -1844,3 +1844,70 @@ td.actions a:hover { background: #f0e7dc; }
   }
   .gallery-grid { grid-template-columns: 1fr; }
 }
+
+/* Interface responsive : carnet, recherche et parcours de recette */
+body { background: #f5f4ef; }
+.app-topbar { background: #183e32; box-shadow: 0 4px 18px rgba(24,62,50,.12); }
+.app-logo-link { background: transparent; border: 0; box-shadow: none; padding: 2px; }
+.app-logo-link:hover { box-shadow: none; }
+.app-logo { width: 48px; filter: none; }
+.app-logo-title { font-size: 21px; }
+.app-logo-sub { font-size: 14px; }
+.page { max-width: 1320px; }
+.filters-panel, .recipe-sheet, .courses-sheet, .import-shell .card, .page-import-preview .card {
+  background: #fff; border: 1px solid #e8e8df; box-shadow: 0 8px 30px rgba(38,54,43,.06);
+}
+.filters-panel { padding: clamp(18px, 3vw, 28px); }
+.filters-panel::after { display: none; }
+.filters-head { margin-bottom: 18px; }
+.page-title { margin: 0 0 5px; font-size: clamp(26px, 3vw, 36px); }
+.page-subtitle { margin: 0; font-size: 14px; }
+.filters-grid { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: 'query submit' 'advanced advanced'; gap: 10px; align-items: stretch; }
+.filters-grid .filter-query { grid-area: query; min-height: 48px; }
+.filters-grid .filter-submit { grid-area: submit; justify-self: stretch; }
+.filter-advanced { grid-area: advanced; min-width: 0; }
+.filter-advanced summary { cursor: pointer; color: var(--herb-700); font-weight: 700; padding: 10px 0 2px; }
+.filter-advanced summary span { color: var(--ink-500); font-size: 13px; font-weight: 400; margin-left: 6px; }
+.filter-advanced-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding-top: 14px; }
+.filter-advanced-grid > * { grid-area: auto !important; min-width: 0; }
+.filter-advanced-grid .filter-flags, .filter-advanced-grid .filter-tags { grid-column: 1 / -1; }
+.filter-flags { padding: 6px 0; }
+.filter-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.filter-tags legend { float: none; width: auto; }
+.filters-grid input[type="text"], .filters-grid select, .form-recette input, .form-recette select, .form-recette textarea { min-height: 44px; border-color: #dedfd6; background: #fafbf8; }
+.results-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--ink-600); }
+.results-heading p { margin: 0; }
+.results-views { display: flex; gap: 4px; padding: 4px; border: 1px solid #e2e5dc; border-radius: 12px; background: #fff; }
+.results-views a { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 8px; color: var(--ink-600); text-decoration: none; font-size: 13px; font-weight: 700; }
+.results-views a.active { background: #e5f0e9; color: #174b37; }
+.recette-mobile-card, .gallery-card { border: 1px solid #e6e9e1; box-shadow: 0 4px 18px rgba(38,54,43,.06); }
+.recette-mobile-title-link { text-decoration: none; }
+.recipe-sheet { overflow-wrap: anywhere; }
+.section-card { background: #fafbf8; border-color: #e6e9e1; }
+.fiche-photo-zone img { display: block; max-height: 480px; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #d78339; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .filter-advanced-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  .page { margin: 16px auto 55px; padding: 0 14px; }
+  .filters-panel { margin-bottom: 14px; }
+  .recipe-sheet, .edit-wrap, .courses-sheet { padding: 18px; }
+  .recette-mobile-card { padding: 14px; }
+  .recette-mobile-meta-grid { gap: 7px 12px; margin-top: 10px; padding-top: 10px; }
+  .fiche-meta { border-left: 0; padding-left: 0; }
+  .form-recette input, .form-recette select, .form-recette textarea, .filters-grid input, .filters-grid select { font-size: 16px; }
+  .import-shell .nav-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; }
+  .import-shell .nav-tabs .nav-link { white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .filters-grid { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: 'query submit' 'advanced advanced'; }
+  .filter-submit { padding-inline: 12px; }
+  .filter-advanced-grid { grid-template-columns: 1fr; }
+  .filter-advanced-grid .filter-flags, .filter-advanced-grid .filter-tags { grid-column: auto; }
+  .filter-advanced summary span { display: none; }
+  .results-views a { padding: 8px; }
+}
+@media (max-width: 768px) {
+  .app-topbar__right { max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; }
+}
