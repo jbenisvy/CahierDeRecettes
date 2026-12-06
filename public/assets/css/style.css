@@ -1926,6 +1926,69 @@ body { background: #f5f4ef; }
 .app-return-nav { max-width: 1320px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 767px) { .app-return-nav { padding: 0 14px; } }
 
+/* Import et prévisualisation : une interface cohérente sur ordinateur et mobile. */
+.page-import .import-shell { max-width: 1050px; margin-top: 32px !important; }
+.page-import .import-shell .card {
+  overflow: hidden;
+  border: 1px solid #e6e9e1 !important;
+  border-radius: 24px !important;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(29, 65, 47, .08) !important;
+}
+.page-import .import-shell .card-body { background: #fff; padding: clamp(24px, 5vw, 48px) !important; }
+.page-import .import-shell h1 { color: #173d30; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+.import-eyebrow { margin-bottom: 12px; color: #60806b; font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.import-step-label { margin-bottom: 10px; color: #344f40; font-size: .85rem; font-weight: 700; }
+.page-import .import-shell .nav-tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  padding: 6px; border: 0; border-radius: 16px; background: #f1f5f0; overflow: visible;
+}
+.page-import .import-shell .nav-item { min-width: 0; }
+.page-import .import-shell .nav-tabs .nav-link {
+  width: 100%; min-height: 48px; margin: 0; padding: 10px 6px; border: 1px solid transparent;
+  border-radius: 11px; color: #52685a; font-weight: 700; white-space: nowrap;
+}
+.page-import .import-shell .nav-tabs .nav-link:hover { color: #174b37; background: #e7eee8; }
+.page-import .import-shell .nav-tabs .nav-link.active {
+  border-color: #dce8df; background: #fff; color: #174b37; box-shadow: 0 2px 8px rgba(25, 68, 45, .08);
+}
+.import-panel-intro { margin: 0 0 22px; color: #637168; line-height: 1.5; }
+.page-import .import-shell .form-label { color: #294b39; font-weight: 700; }
+.page-import .import-shell .form-control,
+.page-import .import-shell .form-select,
+.page-import-preview #type_cuisson_autre {
+  min-height: 48px; border: 1px solid #cfdcd2; border-radius: 10px; background-color: #fff;
+  color: #253e31; font-size: 1rem;
+}
+.page-import .import-shell textarea.form-control { min-height: 140px; }
+.page-import .import-shell .form-control:focus,
+.page-import .import-shell .form-select:focus,
+.page-import-preview #type_cuisson_autre:focus {
+  border-color: #508368; outline: 0; box-shadow: 0 0 0 3px rgba(62, 126, 85, .15);
+}
+.page-import .import-shell input[type=file] { padding: 8px; }
+.page-import .import-shell input[type=file]::file-selector-button {
+  margin: -8px 12px -8px -8px; padding: 12px; border: 0; border-right: 1px solid #cfdcd2;
+  background: #edf4ee; color: #234e37; font-weight: 700;
+}
+.page-import .import-shell .form-text { color: #68796e; }
+.page-import .import-shell .btn { min-height: 48px; border-radius: 11px; font-weight: 700; }
+.page-import .import-shell .tab-content .btn { padding: 11px 20px; border: 1px solid #285c43; background: #285c43; color: #fff; }
+.page-import .import-shell .tab-content .btn:hover { border-color: #173f2c; background: #173f2c; color: #fff; }
+.page-import .import-shell hr { border-color: #dce7de; opacity: 1; }
+.page-import-preview .recipe-return { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-import-preview #type_cuisson_autre { width: 100%; margin-top: 8px; padding: 10px 12px; }
+.page-import-preview .import-preview-actions { flex-wrap: wrap; }
+@media (max-width: 575px) {
+  .page-import .import-shell { margin-top: 20px !important; margin-bottom: 32px !important; padding-right: 14px; padding-left: 14px; }
+  .page-import .import-shell .card { border-radius: 18px !important; }
+  .page-import .import-shell .card-body { padding: 22px 18px !important; }
+  .page-import .import-shell .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-import .import-shell .tab-content .btn { width: 100%; }
+  .page-import-preview .import-preview-actions > * { flex: 1 1 100%; text-align: center; }
+  .page-import-preview .recipe-return__link { flex: 1 1 auto; justify-content: center; }
+}
+
 /* Fiche d'édition */
 .page-edit .edit-wrap { max-width: 1050px; }
 .edit-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid #e8ebe4; }

@@ -120,7 +120,7 @@ try {
   <title>Prévisualisation recette</title>
   <?php require __DIR__ . '/ui/pwa_head.php'; ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="<?= PUBLIC_URL ?>/assets/css/style.css">
+  <link rel="stylesheet" href="<?= PUBLIC_URL ?>/assets/css/style.css?v=<?= (int) filemtime(__DIR__ . '/assets/css/style.css') ?>">
 </head>
 
 
@@ -137,8 +137,9 @@ try {
       <div class="card shadow-sm">
         <div class="card-body p-4">
 
+          <div class="import-eyebrow">Dernière étape</div>
           <h1 class="mb-2">Prévisualisation</h1>
-          <p class="text-muted mb-4">Complète la recette avant import définitif.</p>
+          <p class="text-muted mb-4">Vérifiez et complétez la recette avant de l’importer.</p>
 
           <?php if ($erreur): ?>
             <div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div>
@@ -249,7 +250,7 @@ try {
               <textarea name="commentaires" class="form-control" rows="3"><?= htmlspecialchars((string)$recette['commentaires']) ?></textarea>
             </div>
             <input type="hidden" name="json_payload" id="json_payload" value="">
-            <div class="d-flex gap-2 mt-3">
+            <div class="d-flex gap-2 mt-3 import-preview-actions">
               <button class="btn btn-primary" type="submit">✅ Importer</button>
               <a href="<?= PUBLIC_URL ?>/import_json_form.php" class="btn btn-outline-secondary">↩ Retour</a>
             </div>

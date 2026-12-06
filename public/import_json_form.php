@@ -20,13 +20,15 @@ require __DIR__ . '/ui/layout_start.php';
       <div class="card shadow-sm border-0">
         <div class="card-body p-4 p-md-5">
 
+          <div class="import-eyebrow">Votre carnet de recettes</div>
           <h1 class="mb-2">Importer une recette</h1>
           <p class="text-muted mb-4">
             Choisissez le mode d’importation le plus adapté.
           </p>
 
           <!-- 🔹 Onglets -->
-          <ul class="nav nav-tabs mb-4" role="tablist">
+          <div class="import-step-label">Choisissez une source</div>
+          <ul class="nav nav-tabs mb-4" role="tablist" aria-label="Mode d’importation">
             <li class="nav-item">
               <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#import-json">
                 📄 JSON
@@ -53,6 +55,7 @@ require __DIR__ . '/ui/layout_start.php';
 
             <!-- 🟦 IMPORT JSON -->
             <div class="tab-pane fade show active" id="import-json">
+              <p class="import-panel-intro">Ajoutez une recette à partir d’un fichier JSON.</p>
               <form action="<?= PUBLIC_URL ?>/import_json.php" method="post" enctype="multipart/form-data">
                 <div class="mb-3">
                   <label class="form-label">Fichier JSON</label>
@@ -66,6 +69,7 @@ require __DIR__ . '/ui/layout_start.php';
 
             <!-- 🟩 IMPORT IMAGE -->
             <div class="tab-pane fade" id="import-image">
+              <p class="import-panel-intro">Importez une photo de votre recette pour en extraire le contenu.</p>
               <form id="import-image-form" action="<?= PUBLIC_URL ?>/import_recette_image.php" method="post" enctype="multipart/form-data">
                 <div class="mb-3">
                   <label class="form-label">Image de la recette</label>
@@ -116,6 +120,7 @@ require __DIR__ . '/ui/layout_start.php';
 
             <!-- 🟨 IMPORT URL -->
             <div class="tab-pane fade" id="import-url">
+              <p class="import-panel-intro">Indiquez le lien vers une recette publiée en ligne.</p>
               <form action="<?= PUBLIC_URL ?>/import_recette_url.php" method="post">
                 <div class="mb-3">
                   <label class="form-label">URL de la recette</label>
@@ -133,6 +138,7 @@ require __DIR__ . '/ui/layout_start.php';
 
             <!-- 🟧 IMPORT TEXTE -->
             <div class="tab-pane fade" id="import-text">
+              <p class="import-panel-intro">Copiez le contenu de votre recette dans le champ ci-dessous.</p>
               <form action="<?= PUBLIC_URL ?>/import_recette_texte.php" method="post">
                 <div class="mb-3">
                   <label class="form-label">Texte de la recette</label>
