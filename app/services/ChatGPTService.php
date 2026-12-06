@@ -219,7 +219,7 @@ titre, auteur, source, categorie, temps_preparation, temps_cuisson, nombre_perso
         $style = (string) (getenv('OPENAI_IMAGE_STYLE') ?: ($_ENV['OPENAI_IMAGE_STYLE'] ?? 'photo culinaire réaliste'));
         $size = (string) (getenv('OPENAI_IMAGE_SIZE') ?: ($_ENV['OPENAI_IMAGE_SIZE'] ?? '1024x1024'));
         $quality = (string) (getenv('OPENAI_IMAGE_QUALITY') ?: ($_ENV['OPENAI_IMAGE_QUALITY'] ?? 'low'));
-        $model = (string) (getenv('OPENAI_IMAGE_MODEL') ?: ($_ENV['OPENAI_IMAGE_MODEL'] ?? 'gpt-image-1-mini'));
+        $model = (string) (getenv('OPENAI_IMAGE_MODEL') ?: ($_ENV['OPENAI_IMAGE_MODEL'] ?? 'gpt-image-2.6-flare'));
 
         $prompt = $this->buildFinalDishImagePrompt(
             $titre,
